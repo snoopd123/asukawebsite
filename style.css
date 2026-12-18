@@ -1,0 +1,66 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #e2432d;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+img {
+    width: 90%;
+    max-width: 600px;
+    margin-top: 30px;
+    border: 5px solid white;
+    border-radius: 12px;
+}
+
+.asuka-text {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    -webkit-text-stroke: 4px black;
+    paint-order: stroke fill;
+    margin: 25px 15px;
+}
+
+.divider {
+    border: none;
+    height: 3px;
+    background-color:  #bb1600;
+    width: 100%;
+    margin: 25px 0;
+}
+
+.small-text {
+    font-size: 20px;
+    color: white;
+    font-weight: normal;
+    line-height: 1.6;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 0 25px;
+}
+
+.watermark {
+    position: fixed;
+    top: 15px;
+    left: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    opacity: 0.5;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.copyright {
+    background-color: #bb1600;
+    color: white;
+    padding: 15px;
+    margin: 0;
+    font-size: 14px;
+}
+
+a {
+    color: inherit;
+}
