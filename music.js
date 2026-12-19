@@ -8,7 +8,7 @@ if (localStorage.getItem("musicPlaying") === "yes") {
 function showPrompt() {
     const bar = document.createElement("div");
     bar.textContent = "♪ Autoplay Blocked Music, Click anywhere to continue the music";
-    bar.style.cssText = "position:fixed; bottom:20px; left:50%; transform:translateX(-50%); padding:8px 18px; background:rgba(0,0,0,0.55); color:white; font-weight:bold; border-radius:20px; pointer-events:none; z-index:10;";
+    bar.style.cssText = "position:fixed; top:20px; left:50%; transform:translateX(-50%); padding:8px 18px; background:rgba(0,0,0,0.55); color:white; font-weight:bold; border-radius:20px; pointer-events:none; z-index:10;";
     document.body.appendChild(bar);
 
     function resume() {

@@ -27,6 +27,7 @@
 
     <div class="player">
     <p class="player-title">BAREFOOT IN THE PARK</p>
+    <p style="margin: -10px 0 15px; font-size: 13px; color: rgba(255, 255, 255, 0.6); letter-spacing: 1px;">(enable autoplay in your browser for seemless music between pages)</p>
     <button id="playBtn">▶ Play</button>
     <button id="stopBtn">■ Stop</button>
     <audio id="audio" src="audio/BAREFOOT IN THE PARK.mp3"></audio>
@@ -125,10 +126,36 @@
     audio.addEventListener("timeupdate", () => localStorage.setItem("musicTime", audio.currentTime));
 
     // If you come back to index while it was playing, carry on
-    if (localStorage.getItem("musicPlaying") === "yes") {
+if (localStorage.getItem("musicPlaying") === "yes") {
     audio.currentTime = Number(localStorage.getItem("musicTime")) || 0;
-    audio.play().then(() => playBtn.textContent = "❚❚ Pause").catch(() => {});
+    audio.play().then(() => playBtn.textContent = "❚❚ Pause").catch(showPrompt);
+}
+
+function showPrompt() {
+    const bar = document.createElement("div");
+    bar.textContent = "♪ Autoplay Blocked Music, Click anywhere to continue the music";
+    bar.style.cssText = "position:fixed; top:50px; left:50%; transform:translateX(-50%); padding:8px 18px; background:rgba(0,0,0,0.55); color:white; font-weight:bold; border-radius:20px; pointer-events:none; z-index:10;";
+    document.body.appendChild(bar);
+
+    function resume(e) {
+        document.removeEventListener("click", resume);
+        document.removeEventListener("keydown", resume);
+        document.removeEventListener("touchend", resume);
+        bar.remove();
+
+        // Clicking the player's own buttons does its own thing
+        if (e.target.closest && e.target.closest(".player")) {
+            if (e.target === stopBtn) localStorage.setItem("musicPlaying", "no");
+            return;
+        }
+
+        audio.play().then(() => playBtn.textContent = "❚❚ Pause").catch(() => {});
     }
+
+    document.addEventListener("click", resume);
+    document.addEventListener("keydown", resume);
+    document.addEventListener("touchend", resume);
+}
     
     </script>
 
