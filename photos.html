@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Photos</title>
+
+    <link rel="icon" href="icon.png">
+
+    <meta property="og:title" content="Asuka Langley">
+    <meta property="og:description" content="A website dedicated to the best Eva character Asuka Langley.">
+    <meta property="og:image" content="https://asukalangleysoryu.com/preview.jpg">
+    <meta property="og:url" content="https://asukalangleysoryu.com">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Asuka">
+    <meta name="description" content="An Asuka Langley Sohryu fan website dedicated to Neon Genesis Evangelion, featuring character information, personal interests, Evangelion memorabilia and an Asuka collection.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="display: flex; flex-direction: column;">
+    <div style="flex: 1">
+         <style>
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            /* justify-content: flex-start; left */
+            justify-content: flex-start;
+            gap: 20px;
+            max-width: 1700px;
+            margin: 60px auto 30px;
+            padding: 0 20px;
+        }
+
+        .gallery img {
+            height: 400px;
+            width: auto;
+            max-width: 100%;
+            margin-top: 0;
+        }
+        </style>
+
+        <a href="index.html" class="watermark">
+            ASUKALANGLEYSORYU.com | Home
+        </a>
+
+        <div class="gallery" id="gallery"></div>
+
+    </div>
+
+    <p id="quote" class="small-text" style="font-weight: bold; -webkit-text-stroke: 4px rgb(255, 103, 103); paint-order: stroke fill; max-width: 1000px">
+            cool
+    </p>
+
+    <p class="copyright">©2027 Tetromix</p>
+
+    <script src="music.js"></script>
+
+    <script>
+    // Gallery: loads gallery/1.jpg, gallery/2.jpg, gallery/3.jpg ... until one is missing
+    let n = 1;
+
+    function loadNext() {
+        const img = new Image();
+        img.alt = "Asuka";
+        img.onload = () => {
+            document.getElementById("gallery").appendChild(img);
+            n++;
+            loadNext();
+        };
+        img.src = "gallery/" + n + ".jpg";
+    }
+
+    loadNext();
+
+    // Random quote
+    const quotes = [
+        `"Fill my heart with song, And let me sing forevermore. You are all I long for, All I worship and adore. In other words, please be true. In other words, I love you."`,
+        `"So, with sadness in my heart. Feel the best thing I could do, Is end it all and leave forever. What's done is done, it feels so bad. What once was happy now is sad, I'll never love again. My world is ending."`,
+        `"It all returns to nothing, It all comes tumbling down, tumbling down, tumbling down."`
+    ];
+
+    document.getElementById("quote").textContent = quotes[Math.floor(Math.random() * quotes.length)];
+    </script>
+</body>
+</html>

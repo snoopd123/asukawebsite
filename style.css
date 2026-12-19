@@ -11,7 +11,7 @@ img {
     max-width: 600px;
     margin-top: 30px;
     border: 5px solid white;
-    border-radius: 12px;
+    border-radius: 5px;
 }
 
 .asuka-text {
@@ -21,6 +21,7 @@ img {
     -webkit-text-stroke: 4px black;
     paint-order: stroke fill;
     margin: 25px 15px;
+    font-family: "Trebuchet MS"
 }
 
 .divider {
@@ -34,17 +35,19 @@ img {
 .small-text {
     font-size: 20px;
     color: white;
+    text-wrap: balance;
     font-weight: normal;
     line-height: 1.6;
-    max-width: 850px;
+    max-width: 900px;
     margin: 20px auto;
     padding: 0 25px;
+    font-family: "Source Sans 3", Arial, sans-serif;
 }
 
 .watermark {
     position: fixed;
     top: 15px;
-    left: 20px;
+    left: 30px;
     font-size: 14px;
     font-weight: bold;
     color: white;
@@ -63,4 +66,98 @@ img {
 
 a {
     color: inherit;
+}
+
+.player {
+    position: absolute;
+    right: 125px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 340px;
+    padding: 20px;
+    background-color: #84c1ff;
+    border: 5px solid white;
+    border-radius: 5px;
+}
+
+.player-title {
+    margin: 0 0 15px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.player button {
+    font-size: 16px;
+    padding: 8px 18px;
+    margin: 0 5px;
+    border: none;
+    /* border-radius: 8px; */
+    cursor: pointer;
+}
+
+.nav {
+    position: absolute;
+    left: 125px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 340px;
+    padding: 20px;
+    border-radius: 5px;   /* new */
+}
+
+.nav a {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    opacity: 0.5;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    opacity: 1;
+}
+
+.scroll-hint {
+    position: fixed;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 18px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 20px;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+
+.scroll-hint.hidden {
+    opacity: 0;
+}
+
+.asukaaa {
+    font-size: 28px;
+    font-weight: bold;
+    color: rgb(0, 0, 0);
+    margin: 25px 15px;
+}
+
+@media (max-width: 1100px) {
+    .player {
+        position: static;
+        transform: none;
+        width: auto;
+        max-width: 340px;
+        margin: 25px auto;
+    }
+    .nav {
+        position: static;
+        transform: none;
+        width: auto;
+        max-width: 340px;
+        margin: 25px auto;
+    }
 }

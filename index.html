@@ -15,17 +15,32 @@
     <meta property="og:url" content="https://asukalangleysoryu.com">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Asuka">
-    <meta name="description" content="A website dedicated to the best Eva character Asuka Langley Soryu.">
+    <meta name="description" content="An Asuka Langley Sohryu fan website dedicated to Neon Genesis Evangelion, featuring character information, personal interests, Evangelion memorabilia and an Asuka collection.">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
-    <a href="https://asukalangleysoryu.com/" target="_blank" rel="noopener noreferrer" class="watermark">
+    <body>
+    <a href="index.html" class="watermark">
         ASUKALANGLEYSORYU.com
     </a>
 
+    <div class="player">
+    <p class="player-title">BAREFOOT IN THE PARK</p>
+    <button id="playBtn">▶ Play</button>
+    <button id="stopBtn">■ Stop</button>
+    <audio id="audio" src="audio/BAREFOOT IN THE PARK.mp3"></audio>
+    </div>
+
+    <nav class="nav">
+    <a href="photos.html">PHOTOS OF ASUKA</a>
+    </nav>
+
+    <div class="scroll-hint" id="scrollHint">Scroll down ↓</div>
+
     <img src="darlingasuka.jpg" alt="Asuka">
+
+    <p class ="asukaaa">Asuka is the best character in all of Evangelion</p>
 
     <hr class="divider">
 
@@ -41,15 +56,82 @@
     <h2 class="asuka-text">About Me</h2>
 
     <p class="small-text" style="margin-bottom: 100px;">
+        This is just a fun hobby website by a fan and isn't associated with Eva at all. <br>
+        be careful of my RIVAL! <a href="https://asukalangleysohryu.com/">asukalangleysoHryu.com</a> this is the SUPERIOR website! <br> (jk love you).
         I have a deep love for her and find her very relatable as a person in NGE.<br>
-        This website will focus on her and any of my other interests.<br>
+        She is my comfort character, This website will focus on her and any of my other interests.<br>
         When I get the time I will show off my Asuka collection! :><br>
-        This is just a fun hobby website by a fan and isn't associated with Eva at all.
-        I just really like Asuka! <br>
-        be careful of my RIVAL! <a href="https://asukalangleysohryu.com/">asukalangleysoHryu.com</a> this is the SUPERIOR website! (jk love you)
+        I just really love Asuka! <br>
     </p>
 
+   <p id="quote" class="small-text" style="font-weight: bold; -webkit-text-stroke: 4px rgb(255, 103, 103); paint-order: stroke fill; max-width: 1000px">
+    cool
+   </p>
+
    <p class="copyright">©2027 Tetromix</p>
+
+   
+   
+   
+   
+   <script>
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("playBtn");
+    const stopBtn = document.getElementById("stopBtn");
+
+    playBtn.onclick = () => {
+        if (audio.paused) {
+            audio.play();
+            playBtn.textContent = "❚❚ Pause";
+        } else {
+            audio.pause();
+            playBtn.textContent = "▶ Play";
+        }
+    };
+
+    stopBtn.onclick = () => {
+        audio.pause();
+        audio.currentTime = 0;
+        playBtn.textContent = "▶ Play";
+    };
+
+    audio.onended = () => playBtn.textContent = "▶ Play";
+
+    const scrollHint = document.getElementById("scrollHint");
+
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 20) {
+            scrollHint.classList.add("hidden");
+        } else {
+            scrollHint.classList.remove("hidden");
+        }
+    });
+
+    const quotes = [
+        `"Fill my heart with song, And let me sing forevermore. You are all I long for, All I worship and adore. In other words, please be true. In other words, I love you."`,
+        `"So, with sadness in my heart. Feel the best thing I could do, Is end it all and leave forever. What's done is done, it feels so bad. What once was happy now is sad, I'll never love again. My world is ending."`,
+        `"It all returns to nothing, It all comes tumbling down, tumbling down, tumbling down."`
+    ];
+
+    document.getElementById("quote").textContent = quotes[Math.floor(Math.random() * quotes.length)];
+
+    // Remember the music state so other pages can carry on
+    audio.addEventListener("play", () => localStorage.setItem("musicPlaying", "yes"));
+    audio.addEventListener("pause", () => localStorage.setItem("musicPlaying", "no"));
+    audio.addEventListener("ended", () => {
+    localStorage.setItem("musicPlaying", "no");
+    localStorage.setItem("musicTime", 0);
+    });
+    audio.addEventListener("timeupdate", () => localStorage.setItem("musicTime", audio.currentTime));
+
+    // If you come back to index while it was playing, carry on
+    if (localStorage.getItem("musicPlaying") === "yes") {
+    audio.currentTime = Number(localStorage.getItem("musicTime")) || 0;
+    audio.play().then(() => playBtn.textContent = "❚❚ Pause").catch(() => {});
+    }
+    
+    </script>
+
 
 </body>
 </html>
