@@ -36,7 +36,7 @@
     <a href="photos.html">PHOTOS OF ASUKA</a>
     </nav>
 
-    <div class="scroll-hint" id="scrollHint">Scroll down ↓</div>
+    <div class="scroll-hint" id="scrollHint" style="-webkit-text-stroke: 5px black; paint-order: stroke fill;">Scroll down ↓</div>
 
     <img src="darlingasuka.jpg" alt="Asuka">
 
@@ -103,7 +103,7 @@
         if (window.scrollY > 20) {
             scrollHint.classList.add("hidden");
         } else {
-            scrollHint.classList.remove("hidden");
+            /* scrollHint.classList.remove("hidden"); */
         }
     });
 
@@ -115,20 +115,23 @@
 
     document.getElementById("quote").textContent = quotes[Math.floor(Math.random() * quotes.length)];
 
-    // Remember the music state so other pages can carry on
-    audio.addEventListener("play", () => localStorage.setItem("musicPlaying", "yes"));
-    audio.addEventListener("pause", () => localStorage.setItem("musicPlaying", "no"));
-    audio.addEventListener("ended", () => {
-    localStorage.setItem("musicPlaying", "no");
-    localStorage.setItem("musicTime", 0);
-    });
-    audio.addEventListener("timeupdate", () => localStorage.setItem("musicTime", audio.currentTime));
-
     // If you come back to index while it was playing, carry on
-    if (localStorage.getItem("musicPlaying") === "yes") {
+if (localStorage.getItem("musicPlaying") === "yes") {
     audio.currentTime = Number(localStorage.getItem("musicTime")) || 0;
-    audio.play().then(() => playBtn.textContent = "❚❚ Pause").catch(() => {});
+    const events = ["click", "touchend", "keydown", "wheel"];
+
+    function resume(e) {
+        // Don't fight with the Play/Pause/Stop buttons
+        if (e && e.target.closest(".player")) return;
+        audio.play().then(() => {
+            playBtn.textContent = "❚❚ Pause";
+            events.forEach(ev => window.removeEventListener(ev, resume));
+        }).catch(() => {});
     }
+
+    resume();
+    events.forEach(ev => window.addEventListener(ev, resume));
+}
     
     </script>
 
