@@ -26,16 +26,17 @@
         .gallery {
             display: flex;
             flex-wrap: wrap;
-            /* justify-content: flex-start; left */
             justify-content: flex-start;
+            align-items: flex-start;   /* new */
             gap: 20px;
             max-width: 1700px;
             margin: 60px auto 30px;
             padding: 0 20px;
         }
- 
+
         .gallery img {
-            height: 400px;
+            height: auto;          /* was 400px */
+            max-height: 400px;     /* new */
             width: auto;
             max-width: 100%;
             margin-top: 0;
