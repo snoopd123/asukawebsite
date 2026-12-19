@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-
+ 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+ 
     <title>Asuka</title>
-
+ 
     <link rel="icon" href="icon.png">
-
+ 
     <meta property="og:title" content="Asuka Langley">
     <meta property="og:description" content="A website dedicated to the best Eva character Asuka Langley.">
     <meta property="og:image" content="https://asukalangleysoryu.com/preview.jpg">
@@ -16,46 +16,57 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Asuka">
     <meta name="description" content="An Asuka Langley Sohryu fan website dedicated to Neon Genesis Evangelion, featuring character information, personal interests, Evangelion memorabilia and an Asuka collection.">
-
+ 
     <link rel="stylesheet" href="style.css">
 </head>
-
+ 
     <body>
     <a href="index.html" class="watermark">
         ASUKALANGLEYSORYU.com
     </a>
-
-    <div class="player">
-    <p class="player-title">BAREFOOT IN THE PARK</p>
-    <p style="margin: -10px 0 15px; font-size: 13px; color: rgba(255, 255, 255, 0.6); letter-spacing: 1px;">(enable autoplay in your browser for seemless music between pages)</p>
-    <button id="playBtn">▶ Play</button>
-    <button id="stopBtn">■ Stop</button>
-    <audio id="audio" src="audio/BAREFOOT IN THE PARK.mp3"></audio>
+ 
+    <!-- TO ADD A SONG: copy one of the player blocks, change data-song and the title -->
+    <div class="players">
+ 
+    <div class="player" data-song="audio/BAREFOOT IN THE PARK.mp3">
+        <p class="player-title">BAREFOOT IN THE PARK</p>
+        <p style="margin: -10px 0 15px; font-size: 13px; color: rgba(255, 255, 255, 0.6); letter-spacing: 1px;">(enable autoplay in your browser for seemless music between pages)</p>
+        <button class="play-btn">▶ Play</button>
+        <button class="stop-btn">■ Stop</button>
     </div>
-
+ 
+    <div class="player" data-song="audio/Hedgehog's Dilemma.mp3">
+        <p class="player-title">HEDGEHOG'S DILEMMA</p>
+        <p style="margin: -10px 0 15px; font-size: 13px; color: rgba(255, 255, 255, 0.6); letter-spacing: 1px;">(enable autoplay in your browser for seemless music between pages)</p>
+        <button class="play-btn">▶ Play</button>
+        <button class="stop-btn">■ Stop</button>
+    </div>
+ 
+</div>
+ 
     <nav class="nav">
-    <a href="photos.html">PHOTOS OF ASUKA</a>
-    </nav>
-
+    <a href="photos.html" style="text-decoration: underline;">PHOTOS OF ASUKA</a>
+</nav>
+ 
     <div class="scroll-hint" id="scrollHint" style="-webkit-text-stroke: 5px black; paint-order: stroke fill;">Scroll down ↓</div>
-
+ 
     <img src="darlingasuka.jpg" alt="Asuka">
-
+ 
     <p class ="asukaaa">Asuka is the best character in all of Evangelion</p>
-
+ 
     <hr class="divider">
-
+ 
     <h2 class="asuka-text">About Asuka</h2>
-
+ 
     <p class="small-text" style="margin-bottom: 50px;">
         Asuka Langley Soryu is one of the main characters and children in Neon Genesis Evangelion.<br>
         Being designated as the Second Child and Pilot of Eva-02.
     </p>
-
+ 
     <hr class="divider">
-
+ 
     <h2 class="asuka-text">About Me</h2>
-
+ 
     <p class="small-text" style="margin-bottom: 100px;">
         This is just a fun hobby website by a fan and isn't associated with Eva at all. <br>
         be careful of my RIVAL! <a href="https://asukalangleysohryu.com/">asukalangleysoHryu.com</a> this is the SUPERIOR website! <br> (jk love you).
@@ -64,42 +75,18 @@
         When I get the time I will show off my Asuka collection! :><br>
         I just really love Asuka! <br>
     </p>
-
+ 
    <p id="quote" class="small-text" style="font-weight: bold; -webkit-text-stroke: 4px rgb(255, 103, 103); paint-order: stroke fill; max-width: 1000px">
     cool
    </p>
-
+ 
    <p class="copyright">©2027 Tetromix</p>
-
-   
-   
-   
-   
+ 
+   <script src="music.js"></script>
+ 
    <script>
-    const audio = document.getElementById("audio");
-    const playBtn = document.getElementById("playBtn");
-    const stopBtn = document.getElementById("stopBtn");
-
-    playBtn.onclick = () => {
-        if (audio.paused) {
-            audio.play();
-            playBtn.textContent = "❚❚ Pause";
-        } else {
-            audio.pause();
-            playBtn.textContent = "▶ Play";
-        }
-    };
-
-    stopBtn.onclick = () => {
-        audio.pause();
-        audio.currentTime = 0;
-        playBtn.textContent = "▶ Play";
-    };
-
-    audio.onended = () => playBtn.textContent = "▶ Play";
-
     const scrollHint = document.getElementById("scrollHint");
-
+ 
     window.addEventListener("scroll", () => {
         if (window.scrollY > 20) {
             scrollHint.classList.add("hidden");
@@ -107,58 +94,16 @@
             /* scrollHint.classList.remove("hidden"); */
         }
     });
-
+ 
     const quotes = [
         `"Fill my heart with song, And let me sing forevermore. You are all I long for, All I worship and adore. In other words, please be true. In other words, I love you."`,
         `"So, with sadness in my heart. Feel the best thing I could do, Is end it all and leave forever. What's done is done, it feels so bad. What once was happy now is sad, I'll never love again. My world is ending."`,
         `"It all returns to nothing, It all comes tumbling down, tumbling down, tumbling down."`
     ];
-
+ 
     document.getElementById("quote").textContent = quotes[Math.floor(Math.random() * quotes.length)];
-
-    // Remember the music state so other pages can carry on
-    audio.addEventListener("play", () => localStorage.setItem("musicPlaying", "yes"));
-    audio.addEventListener("pause", () => localStorage.setItem("musicPlaying", "no"));
-    audio.addEventListener("ended", () => {
-    localStorage.setItem("musicPlaying", "no");
-    localStorage.setItem("musicTime", 0);
-    });
-    audio.addEventListener("timeupdate", () => localStorage.setItem("musicTime", audio.currentTime));
-
-    // If you come back to index while it was playing, carry on
-if (localStorage.getItem("musicPlaying") === "yes") {
-    audio.currentTime = Number(localStorage.getItem("musicTime")) || 0;
-    audio.play().then(() => playBtn.textContent = "❚❚ Pause").catch(showPrompt);
-}
-
-function showPrompt() {
-    const bar = document.createElement("div");
-    bar.textContent = "♪ Autoplay Blocked Music, Click anywhere to continue the music";
-    bar.style.cssText = "position:fixed; top:50px; left:50%; transform:translateX(-50%); padding:8px 18px; background:rgba(0,0,0,0.55); color:white; font-weight:bold; border-radius:20px; pointer-events:none; z-index:10;";
-    document.body.appendChild(bar);
-
-    function resume(e) {
-        document.removeEventListener("click", resume);
-        document.removeEventListener("keydown", resume);
-        document.removeEventListener("touchend", resume);
-        bar.remove();
-
-        // Clicking the player's own buttons does its own thing
-        if (e.target.closest && e.target.closest(".player")) {
-            if (e.target === stopBtn) localStorage.setItem("musicPlaying", "no");
-            return;
-        }
-
-        audio.play().then(() => playBtn.textContent = "❚❚ Pause").catch(() => {});
-    }
-
-    document.addEventListener("click", resume);
-    document.addEventListener("keydown", resume);
-    document.addEventListener("touchend", resume);
-}
-    
     </script>
-
-
+ 
 </body>
 </html>
+ 
