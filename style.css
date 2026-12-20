@@ -150,7 +150,14 @@ a {
     margin: 25px 15px;
 }
 
+.mobile-divider {
+    display: none;
+}
+
 @media (max-width: 1400px) {
+    .mobile-divider {
+        display: block;
+    }
     .players,
     .nav {
         position: static;
@@ -161,7 +168,10 @@ a {
     }
 
     .players {
-        margin-top: 60px;
+        position: relative;
+        right: auto;
+        top: auto;
+        margin-top: 70px;
     }
 
 }
