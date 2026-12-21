@@ -46,8 +46,8 @@ img {
 
 .watermark {
     position: fixed;
-    top: 15px;
-    left: 30px;
+    top: 10px;
+    left: 25px;
     font-size: 14px;
     font-weight: bold;
     color: white;
